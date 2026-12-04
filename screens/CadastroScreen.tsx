@@ -11,6 +11,7 @@ import { registrar } from '../services/authService';
 import { ApiError } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { gerarSenha, validarSenha } from '../utils/senha';
+import { copiarParaAreaTransferencia } from '../utils/areaTransferencia';
 import { consumirRascunho, guardarRascunho } from '../utils/rascunhoCadastro';
 
 export default function CadastroScreen({ navigate }: ScreenProps) {
@@ -62,12 +63,15 @@ export default function CadastroScreen({ navigate }: ScreenProps) {
     navigate('Politica', { origem: 'Cadastro' });
   };
 
-  const handleGerarSenha = () => {
+  const handleGerarSenha = async () => {
     const nova = gerarSenha();
     setSenha(nova);
     setConfirmarSenha(nova);
     setRevelar((n) => n + 1);
-    showToast('success', 'Senha gerada. Anote-a em um lugar seguro antes de continuar.');
+    const copiada = await copiarParaAreaTransferencia(nova);
+    showToast('success', copiada
+      ? 'Senha gerada e copiada! Cole no login e guarde em um lugar seguro.'
+      : 'Senha gerada. Anote-a em um lugar seguro antes de continuar.');
   };
 
   const senhasDiferentes = confirmarSenha.length > 0 && senha !== confirmarSenha;

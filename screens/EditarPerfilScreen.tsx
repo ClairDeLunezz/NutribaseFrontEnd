@@ -105,12 +105,14 @@ export default function EditarPerfilScreen({ navigate }: ScreenProps) {
       <AppHeader showBack onBack={() => navigate('Perfil')} title="Editar Perfil" />
 
       <KeyboardAvoidingScreen contentContainerStyle={styles.content}>
-        <TouchableOpacity style={styles.avatarLarge} accessibilityLabel="Alterar foto de perfil" onPress={handleEscolherFoto}>
-          {fotoParaExibir ? (
-            <Image source={{ uri: fotoParaExibir }} style={styles.avatarImage} />
-          ) : (
-           <Avatar name={nome} photoUri={fotoParaExibir} size={96} />
-          )}
+        <TouchableOpacity style={styles.avatarWrapper} accessibilityLabel="Alterar foto de perfil" onPress={handleEscolherFoto}>
+          <View style={styles.avatarLarge}>
+            {fotoParaExibir ? (
+              <Image source={{ uri: fotoParaExibir }} style={styles.avatarImage} />
+            ) : (
+              <Avatar name={nome} photoUri={fotoParaExibir} size={96} />
+            )}
+          </View>
           <View style={styles.editBadge}>
             <Text style={styles.editBadgeIcon}>✎</Text>
           </View>
@@ -136,6 +138,12 @@ export default function EditarPerfilScreen({ navigate }: ScreenProps) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.lg, paddingTop: spacing.xl, alignItems: 'stretch' },
+  avatarWrapper: {
+    width: 96,
+    height: 96,
+    alignSelf: 'center',
+    marginBottom: spacing.xl,
+  },
   avatarLarge: {
     width: 96,
     height: 96,
@@ -143,20 +151,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.inputBg,
     alignItems: 'center',
     justifyContent: 'center',
-    alignSelf: 'center',
-    marginBottom: spacing.xl,
     overflow: 'hidden',
   },
   avatarImage: { width: '100%', height: '100%' },
   avatarIcon: { fontSize: 44 },
   editBadge: {
     position: 'absolute',
-    bottom: 0,
-    right: 0,
+    bottom: -2,
+    right: -2,
     width: 32,
     height: 32,
     borderRadius: 16,
     backgroundColor: colors.buttonBg,
+    borderWidth: 2,
+    borderColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
   },

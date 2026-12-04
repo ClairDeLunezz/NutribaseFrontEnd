@@ -17,17 +17,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.headerBg,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 24,
-    paddingBottom: 24,
+    justifyContent: 'center',
+    paddingTop: 28,
+    paddingBottom: 28,
     paddingHorizontal: spacing.lg,
   },
   logo: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
     marginRight: spacing.md,
   },
   brand: {
     ...typography.brand,
     color: colors.inputBg,
+    // letterSpacing adiciona espaço após a última letra; compensa para centralizar de verdade
+    marginRight: -typography.brand.letterSpacing,
   },
 });

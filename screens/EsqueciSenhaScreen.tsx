@@ -11,6 +11,7 @@ import { solicitarRecuperacaoSenha, redefinirSenha } from '../services/authServi
 import { ApiError } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { gerarSenha, validarSenha } from '../utils/senha';
+import { copiarParaAreaTransferencia } from '../utils/areaTransferencia';
 
 type Etapa = 'email' | 'codigo';
 
@@ -56,12 +57,15 @@ export default function EsqueciSenhaScreen({ navigate }: ScreenProps) {
     }
   };
 
-  const handleGerarSenha = () => {
+  const handleGerarSenha = async () => {
     const nova = gerarSenha();
     setNovaSenha(nova);
     setConfirmarSenha(nova);
     setRevelar((n) => n + 1);
-    showToast('success', 'Senha gerada. Anote-a em um lugar seguro antes de continuar.');
+    const copiada = await copiarParaAreaTransferencia(nova);
+    showToast('success', copiada
+      ? 'Senha gerada e copiada! Cole no login e guarde em um lugar seguro.'
+      : 'Senha gerada. Anote-a em um lugar seguro antes de continuar.');
   };
 
   const senhasDiferentes = confirmarSenha.length > 0 && novaSenha !== confirmarSenha;
